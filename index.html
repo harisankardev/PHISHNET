@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Detector</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f4; padding: 50px; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; min-width: 400px; }
+        input[type="text"] { width: 80%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 5px; font-weight: bold; }
+        .reason-list { text-align: left; font-size: 0.9em; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 Phishing Website Detector</h2>
+    <p>Enter a URL to analyze risk level</p>
+    
+    <!-- ✅ FIX: action="/" -->
+    <form action="/" method="POST">
+        <input type="text" name="url" placeholder="https://example.com" required>
+        <br>
+        <button type="submit">Analyze URL</button>
+    </form>
+
+    {% if result %}
+    <div class="result" style="background-color: {{ result.color }}22; border: 2px solid {{ result.color }}; color: {{ result.color }};">
+        Result: {{ result.level }}<br>
+        Risk Score: {{ result.score }}
+    </div>
+    
+    <div class="reason-list">
+        <h4>Analysis Details:</h4>
+        <ul>
+            {% for reason in result.reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+            {% if not result.reasons %}
+                <li>No suspicious patterns found.</li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
